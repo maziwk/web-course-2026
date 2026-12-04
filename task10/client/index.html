@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zen-Money</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__title">Zen-Money</h1>
+    <button id="theme-toggle" class="button button--ghost" type="button">Тёмная тема</button>
+  </header>
+
+  <main class="layout">
+    <p id="message" class="message" role="alert" hidden></p>
+
+    <section class="summary" aria-label="Сводка">
+      <article class="summary__item summary__item--income">
+        <span class="summary__label">Доходы</span>
+        <strong id="summary-income" class="summary__value">0</strong>
+      </article>
+      <article class="summary__item summary__item--expense">
+        <span class="summary__label">Расходы</span>
+        <strong id="summary-expense" class="summary__value">0</strong>
+      </article>
+      <article class="summary__item summary__item--balance">
+        <span class="summary__label">Баланс</span>
+        <strong id="summary-balance" class="summary__value">0</strong>
+      </article>
+    </section>
+
+    <div class="forms">
+      <section class="panel panel--wide">
+        <h2 id="form-title" class="panel__title">Новая операция</h2>
+        <form id="transaction-form" class="form" novalidate>
+          <label class="field">
+            <span class="field__label">Сумма</span>
+            <input id="amount" class="field__input" type="number" step="0.01" min="0" placeholder="0.00">
+          </label>
+          <label class="field">
+            <span class="field__label">Тип</span>
+            <select id="form-type" class="field__input">
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Категория</span>
+            <select id="form-category" class="field__input"></select>
+          </label>
+          <label class="field">
+            <span class="field__label">Дата</span>
+            <input id="date" class="field__input" type="date">
+          </label>
+          <label class="field field--grow">
+            <span class="field__label">Комментарий</span>
+            <input id="comment" class="field__input" type="text" maxlength="200" placeholder="Необязательно">
+          </label>
+          <div class="form__actions">
+            <button id="submit-button" class="button" type="submit">Добавить</button>
+            <button id="cancel-edit" class="button button--ghost" type="button" hidden>Отмена</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">Новая категория</h2>
+        <form id="category-form" class="form" novalidate>
+          <label class="field field--grow">
+            <span class="field__label">Название</span>
+            <input id="category-name" class="field__input" type="text" maxlength="50" placeholder="Например, Кафе">
+          </label>
+          <label class="field">
+            <span class="field__label">Тип</span>
+            <select id="category-type" class="field__input">
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+          <div class="form__actions">
+            <button class="button" type="submit">Создать</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2 class="panel__title">Фильтры</h2>
+      <div class="form">
+        <label class="field">
+          <span class="field__label">Категория</span>
+          <select id="filter-category" class="field__input"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Тип</span>
+          <select id="filter-type" class="field__input">
+            <option value="">Все типы</option>
+            <option value="income">Доходы</option>
+            <option value="expense">Расходы</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">Дата с</span>
+          <input id="filter-from" class="field__input" type="date">
+        </label>
+        <label class="field">
+          <span class="field__label">Дата по</span>
+          <input id="filter-to" class="field__input" type="date">
+        </label>
+        <div class="form__actions">
+          <button id="filter-reset" class="button button--ghost" type="button">Сбросить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel__title">Операции</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Категория</th>
+              <th>Комментарий</th>
+              <th class="table__amount">Сумма</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-body"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden>Операций нет</p>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
